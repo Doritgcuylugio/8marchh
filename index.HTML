@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>8 марта для самых родных 💐</title>
+    <style>
+        /* Сброс стилей и базовые настройки */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Arial', system-ui, sans-serif;
+            background: linear-gradient(145deg, #fff5f7 0%, #ffe4e8 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Анимированный фон с цветами */
+        body::before {
+            content: "🌸🌷🌼🌺🌹💐";
+            font-size: 80px;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.1;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            align-items: center;
+            pointer-events: none;
+            animation: float 20s infinite linear;
+            z-index: 0;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); }
+            25% { transform: translateY(-20px) rotate(5deg); }
+            50% { transform: translateY(0px) rotate(0deg); }
+            75% { transform: translateY(20px) rotate(-5deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+
+        /* Главный контейнер */
+        .container {
+            max-width: 600px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 50px;
+            padding: 30px 20px;
+            box-shadow: 0 20px 40px rgba(255, 140, 170, 0.2), 
+                        0 0 0 2px rgba(255, 255, 255, 0.5) inset;
+            border: 1px solid rgba(255, 200, 220, 0.5);
+            position: relative;
+            z-index: 10;
+            transition: all 0.3s ease;
+        }
+
+        /* Стили для главной страницы */
+        .main-screen {
+            text-align: center;
+        }
+
+        .main-title {
+            font-size: 32px;
+            font-weight: 400;
+            color: #6b4e5a;
+            margin-bottom: 20px;
+            line-height: 1.3;
+            text-shadow: 2px 2px 10px rgba(255, 255, 255, 0.8);
+        }
+
+        .main-title span {
+            font-weight: 600;
+            color: #d44e6c;
+            display: block;
+            font-size: 36px;
+            margin-top: 5px;
+        }
+
+        .buttons-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .person-btn {
+            background: white;
+            border: none;
+            border-radius: 100px;
+            padding: 20px 25px;
+            font-size: 24px;
+            font-weight: 500;
+            color: #4a3a40;
+            box-shadow: 0 8px 15px rgba(210, 120, 140, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            width: 100%;
+            backdrop-filter: blur(5px);
+        }
+
+        .person-btn:hover {
+            transform: scale(1.02);
+            background: #fff0f5;
+            border-color: #ffb6c1;
+        }
+
+        .person-btn:active {
+            transform: scale(0.98);
+        }
+
+        /* Индивидуальные цвета кнопок */
+        .btn-mama { background: #ffe2e9; color: #b34e5e; }
+        .btn-babushka { background: #fff0da; color: #b17a4e; }
+        .btn-sestra { background: #e2f0e8; color: #3f786a; }
+        .btn-tetya { background: #f0e2ff; color: #7f5aa5; }
+
+        /* Стили для персональных страниц */
+        .person-screen {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .back-button {
+            background: rgba(255, 255, 255, 0.8);
+            border: none;
+            border-radius: 50px;
+            padding: 12px 25px;
+            font-size: 18px;
+            color: #7a5a6a;
+            cursor: pointer;
+            margin-bottom: 25px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            transition: all 0.3s;
+        }
+
+        .back-button:hover {
+            background: white;
+            transform: translateX(-5px);
+        }
+
+        .person-header {
+            font-size: 42px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        /* Индивидуальные стили для каждой страницы */
+        .mama-page .person-header { color: #d44e6c; }
+        .babushka-page .person-header { color: #b17a4e; }
+        .sestra-page .person-header { color: #3f786a; }
+        .tetya-page .person-header { color: #7f5aa5; }
+
+        .person-content {
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 40px;
+            padding: 25px;
+            margin: 20px 0;
+            backdrop-filter: blur(5px);
+        }
+
+        .greeting-text {
+            font-size: 20px;
+            line-height: 1.6;
+            color: #4a4045;
+            margin-bottom: 20px;
+        }
+
+        /* Для бабушки - крупный шрифт */
+        .babushka-page .greeting-text {
+            font-size: 26px;
+            line-height: 1.4;
+        }
+
+        /* Для сестры - веселее */
+        .sestra-page .person-content {
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        /* Фото (можно заменить на свои) */
+        .photo-placeholder {
+            width: 150px;
+            height: 150px;
+            border-radius: 100px;
+            background: linear-gradient(145deg, #ffdae0, #ffe4b5);
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 70px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            border: 4px solid white;
+        }
+
+        /* Список благодарности для бабушки */
+        .thanks-list {
+            text-align: left;
+            padding-left: 25px;
+            font-size: 22px;
+            color: #6b4e3a;
+        }
+
+        .thanks-list li {
+            margin: 15px 0;
+        }
+
+        /* Кнопка объятий */
+        .hug-btn {
+            background: #ff9eb5;
+            border: none;
+            border-radius: 60px;
+            padding: 18px 35px;
+            font-size: 24px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            margin: 20px 0;
+            box-shadow: 0 8px 0 #b25a70;
+            transition: all 0.1s ease;
+            width: fit-content;
+            border: 2px solid #ffe2ec;
+        }
+
+        .hug-btn:active {
+            transform: translateY(8px);
+            box-shadow: 0 0 0 #b25a70;
+        }
+
+        /* Анимация сердечка */
+        .heart-message {
+            display: none;
+            font-size: 50px;
+            text-align: center;
+            animation: heartPop 1s ease forwards;
+            margin: 20px 0;
+        }
+
+        @keyframes heartPop {
+            0% { transform: scale(0); opacity: 0; }
+            50% { transform: scale(1.5); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        /* Букет и цветочки */
+        .bouquet-section {
+            margin-top: 30px;
+            padding: 20px;
+            background: rgba(255, 220, 230, 0.5);
+            border-radius: 30px;
+            text-align: center;
+        }
+
+        .flowers-container {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin: 20px 0;
+            min-height: 80px;
+        }
+
+        .flower {
+            font-size: 50px;
+            animation: flowerAppear 0.5s ease;
+        }
+
+        @keyframes flowerAppear {
+            0% { transform: scale(0) rotate(-180deg); }
+            100% { transform: scale(1) rotate(0); }
+        }
+
+        .collect-btn {
+            background: white;
+            border: 2px dashed #ff99aa;
+            border-radius: 50px;
+            padding: 15px 25px;
+            font-size: 20px;
+            color: #b34e5e;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin: 10px 0;
+        }
+
+        .collect-btn:hover {
+            background: #fff0f3;
+            border-style: solid;
+        }
+
+        .final-message {
+            display: none;
+            font-size: 28px;
+            color: #b34e5e;
+            font-weight: 600;
+            margin: 30px 0;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 50px;
+            animation: finalPulse 2s infinite;
+        }
+
+        @keyframes finalPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        /* Скрытый класс */
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container" id="app">
+        <!-- Главный экран -->
+        <div id="mainScreen" class="main-screen">
+            <h1 class="main-title">
+                Для четырёх самых важных женщин <span>в моей жизни</span>
+            </h1>
+            
+            <div class="buttons-grid">
+                <button class="person-btn btn-mama" onclick="showPerson('mama')">
+                    🌷 Мама
+                </button>
+                <button class="person-btn btn-babushka" onclick="showPerson('babushka')">
+                    🌸 Бабушка
+                </button>
+                <button class="person-btn btn-sestra" onclick="showPerson('sestra')">
+                    🌼 Сестрёнка
+                </button>
+                <button class="person-btn btn-tetya" onclick="showPerson('tetya')">
+                    💖 Тётя
+                </button>
+            </div>
+        </div>
+
+        <!-- Страница Мамы -->
+        <div id="mamaScreen" class="person-screen mama-page">
+            <button class="back-button" onclick="goBack()">← Назад к нашим женщинам</button>
+            
+            <div class="person-header">
+                🌷 Для мамы
+            </div>
+            
+            <div class="photo-placeholder">
+                👩‍👧
+            </div>
+            
+            <div class="person-content">
+                <div class="greeting-text">
+                    Мамочка, родная... Спасибо тебе за твоё тепло, за твои руки, которые всегда согреют. 
+                    Ты — мой главный пример силы и нежности. С 8 Марта, самая лучшая мама на свете! 💕
+                </div>
+                
+                <button class="hug-btn" onclick="showHeart()">
+                    Обнять 🤗
+                </button>
+                
+                <div id="heartMessage" class="heart-message">
+                    💝 Обнимаю тебя!
+                </div>
+            </div>
+        </div>
+
+        <!-- Страница Бабушки -->
+        <div id="babushkaScreen" class="person-screen babushka-page">
+            <button class="back-button" onclick="goBack()">← Назад к нашим женщинам</button>
+            
+            <div class="person-header">
+                🌸 Бабушка
+            </div>
+            
+            <div class="photo-placeholder">
+                👵
+            </div>
+            
+            <div class="person-content">
+                <div class="greeting-text">
+                    Бабуля, спасибо тебе за всё!
+                </div>
+                
+                <ul class="thanks-list">
+                    <li>🌿 За твои пирожки</li>
+                    <li>🌿 За твои сказки</li>
+                    <li>🌿 За твою мудрость</li>
+                    <li>🌿 За твою любовь</li>
+                </ul>
+                
+                <div style="font-size: 30px; margin-top: 20px; color: #b17a4e;">
+                    С 8 Марта, моя родная! ❤️
+                </div>
+            </div>
+        </div>
+
+        <!-- Страница Сестры -->
+        <div id="sestraScreen" class="person-screen sestra-page">
+            <button class="back-button" onclick="goBack()">← Назад к нашим женщинам</button>
+            
+            <div class="person-header">
+                🌼 Сестрёнка
+            </div>
+            
+            <div class="photo-placeholder">
+                👧
+            </div>
+            
+            <div class="person-content">
+                <div class="greeting-text" id="sisterText">
+                    Ты самая лучшая младшая сестра на свете! 
+                </div>
+                
+                <button class="collect-btn" onclick="changeSisterText()">
+                    ✨ Нажми, если согласна ✨
+                </button>
+                
+                <div style="margin-top: 20px; font-size: 50px; animation: bounce 1s infinite;">
+                    🌟🦋🌈
+                </div>
+            </div>
+        </div>
+
+        <!-- Страница Тёти -->
+        <div id="tetyaScreen" class="person-screen tetya-page">
+            <button class="back-button" onclick="goBack()">← Назад к нашим женщинам</button>
+            
+            <div class="person-header">
+                💖 Тётя
+            </div>
+            
+            <div class="photo-placeholder">
+                👩‍🎨
+            </div>
+            
+            <div class="person-content">
+                <div class="greeting-text">
+                    Дорогая тётя! Вы — воплощение элегантности и доброты. 
+                    Спасибо, что вы есть в моей жизни. Ваши советы и ваша улыбка всегда согревают меня.
+                    <br><br>
+                    Вы удивительная, талантливая и красивая! 
+                    <br><br>
+                    🌷 С восьмым марта! 🌷
+                </div>
+            </div>
+        </div>
+
+        <!-- Общий блок с букетом (будет виден на всех страницах после добавления) -->
+        <div id="bouquetBlock" class="bouquet-section" style="display: none;">
+            <div class="flowers-container" id="flowersContainer"></div>
+            
+            <button class="collect-btn" onclick="addFlower()" id="collectFlowerBtn">
+                🌷 Собрать общий букет
+            </button>
+            
+            <div id="finalMessage" class="final-message">
+                Вы — моя опора. С 8 марта 💐
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Состояние приложения
+        let currentScreen = 'main';
+        let collectedFlowers = [];
+        const flowerEmojis = ['🌷', '🌸', '🌼', '💖'];
+        const personMap = {
+            'mama': 0,
+            'babushka': 1, 
+            'sestra': 2,
+            'tetya': 3
+        };
+
+        // Функция показа персональной страницы
+        function showPerson(person) {
+            // Скрываем главный экран
+            document.getElementById('mainScreen').style.display = 'none';
+            
+            // Скрываем все персональные экраны
+            const screens = ['mamaScreen', 'babushkaScreen', 'sestraScreen', 'tetyaScreen'];
+            screens.forEach(screen => {
+                document.getElementById(screen).style.display = 'none';
+            });
+            
+            // Показываем нужный
+            document.getElementById(person + 'Screen').style.display = 'block';
+            currentScreen = person;
+            
+            // Показываем блок с букетом, если он уже был активен
+            if (collectedFlowers.length > 0) {
+                document.getElementById('bouquetBlock').style.display = 'block';
+            }
+            
+            // Проверяем, не собран ли уже цветок для этого человека
+            const flowerIndex = personMap[person];
+            if (!collectedFlowers.includes(flowerIndex)) {
+                document.getElementById('collectFlowerBtn').style.display = 'inline-block';
+            } else {
+                document.getElementById('collectFlowerBtn').style.display = 'none';
+            }
+        }
+
+        // Функция возврата на главную
+        function goBack() {
+            document.getElementById('mainScreen').style.display = 'block';
+            
+            const screens = ['mamaScreen', 'babushkaScreen', 'sestraScreen', 'tetyaScreen'];
+            screens.forEach(screen => {
+                document.getElementById(screen).style.display = 'none';
+            });
+            
+            currentScreen = 'main';
+            
+            // Блок букета показываем только если есть цветы
+            if (collectedFlowers.length > 0) {
+                document.getElementById('bouquetBlock').style.display = 'block';
+            } else {
+                document.getElementById('bouquetBlock').style.display = 'none';
+            }
+        }
+
+        // Функция для сердечка (мама)
+        function showHeart() {
+            const heartMsg = document.getElementById('heartMessage');
+            heartMsg.style.display = 'block';
+            setTimeout(() => {
+                heartMsg.style.display = 'none';
+            }, 2000);
+        }
+
+        // Функция для интерактива с сестрой
+        function changeSisterText() {
+            const texts = [
+                'Ты самая лучшая младшая сестра на свете! ✨',
+                'Нет, ты самая-самая лучшая! 💫',
+                'Обожаю тебя, сестрёнка! 💕',
+                'Ты моё солнышко! ☀️',
+                'С 8 Марта, маленькая звёздочка! ⭐'
+            ];
+            const randomText = texts[Math.floor(Math.random() * texts.length)];
+            document.getElementById('sisterText').innerHTML = randomText;
+        }
+
+        // Функция добавления цветка в букет
+        function addFlower() {
+            if (!currentScreen || currentScreen === 'main') {
+                alert('Сначала выбери, кому хочешь подарить цветок!');
+                return;
+            }
+
+            const flowerIndex = personMap[currentScreen];
+            
+            // Если цветок уже добавлен
+            if (collectedFlowers.includes(flowerIndex)) {
+                alert('Цветок для этого человека уже в букете! 🌷');
+                return;
+            }
+
+            // Добавляем цветок
+            collectedFlowers.push(flowerIndex);
+            
+            // Показываем блок букета, если скрыт
+            document.getElementById('bouquetBlock').style.display = 'block';
+            
+            // Добавляем цветок в контейнер
+            const container = document.getElementById('flowersContainer');
+            const flowerEl = document.createElement('div');
+            flowerEl.className = 'flower';
+            flowerEl.textContent = flowerEmojis[flowerIndex];
+            container.appendChild(flowerEl);
+
+            // Прячем кнопку сбора на этой странице
+            document.getElementById('collectFlowerBtn').style.display = 'none';
+
+            // Проверяем, собраны ли все 4 цветка
+            if (collectedFlowers.length === 4) {
+                document.getElementById('finalMessage').style.display = 'block';
+                // Поздравление с полным букетом
+                createConfetti();
+            } else {
+                // Подсказываем, кому еще не подарили цветок
+                const missing = [];
+                if (!collectedFlowers.includes(0)) missing.push('Маме');
+                if (!collectedFlowers.includes(1)) missing.push('Бабушке');
+                if (!collectedFlowers.includes(2)) missing.push('Сестрёнке');
+                if (!collectedFlowers.includes(3)) missing.push('Тёте');
+                
+                if (missing.length > 0) {
+                    // Можно тихо подсказать
+                    console.log('Осталось подарить:', missing.join(', '));
+                }
+            }
+        }
+
+        // Маленький конфетти-эффект для полного букета
+        function createConfetti() {
+            for (let i = 0; i < 20; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.innerHTML = ['💐', '🌸', '🌷', '🌼', '💖'][Math.floor(Math.random() * 5)];
+                    confetti.style.position = 'fixed';
+                    confetti.style.left = Math.random() * 100 + '%';
+                    confetti.style.top = '-20px';
+                    confetti.style.fontSize = '30px';
+                    confetti.style.pointerEvents = 'none';
+                    confetti.style.zIndex = '9999';
+                    confetti.style.animation = `fall ${Math.random() * 2 + 2}s linear forwards`;
+                    document.body.appendChild(confetti);
+                    
+                    setTimeout(() => {
+                        confetti.remove();
+                    }, 4000);
+                }, i * 100);
+            }
+        }
+
+        // Добавляем стили для анимации падения
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fall {
+                0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+                100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Инициализация
+        document.addEventListener('DOMContentLoaded', function() {
+            // Показываем главный экран
+            goBack();
+        });
+    </script>
+</body>
+</html>
